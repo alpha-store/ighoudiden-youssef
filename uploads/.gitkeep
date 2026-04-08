@@ -1,0 +1,2 @@
+# This file ensures the uploads directory is tracked by git while keeping it empty
+# You can safely delete this file once the project is in use and the uploads directory contains files

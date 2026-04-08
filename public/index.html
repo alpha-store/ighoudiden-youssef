@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Meta tags for mobile responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de Rapport d'Inspection de Soudage</title>
+    
+    <!-- Link to CSS stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- jsPDF and html2canvas libraries for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Main container -->
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-section">
+            <div class="logo-text">
+                IGHOUDIDEN YOUSSEF
+            </div>
+            <div class="logo-subtitle">
+                Expert en Inspection de Soudage
+            </div>
+        </div>
+        
+        <!-- Header -->
+        <header class="header">
+            <h1>🔧 Générateur de Rapport d'Inspection de Soudage</h1>
+            <p>Système professionnel d'inspection et de reporting</p>
+        </header>
+
+        <!-- Main form container -->
+        <div class="form-card">
+            <form id="inspectionForm">
+                <!-- ===== Section 0: Company Information ===== -->
+                <div class="form-section">
+                    <h2>🏢 Informations de l'Entreprise d'Inspection</h2>
+                    
+                    <div class="form-group">
+                        <label for="companyName">Nom de l'Entreprise *</label>
+                        <input 
+                            type="text" 
+                            id="companyName" 
+                            name="companyName" 
+                            placeholder="Entrez le nom de votre entreprise"
+                            value="Services d'Inspection de Soudage SARL"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyAddress">Adresse</label>
+                        <input 
+                            type="text" 
+                            id="companyAddress" 
+                            name="companyAddress" 
+                            placeholder="Adresse complète"
+                            value="123 Route Industrielle"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyCity">Ville et Code Postal</label>
+                        <input 
+                            type="text" 
+                            id="companyCity" 
+                            name="companyCity" 
+                            placeholder="Ville, Code Postal"
+                            value="Ville Manufacturière, MC 12345"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyPhone">Téléphone</label>
+                        <input 
+                            type="tel" 
+                            id="companyPhone" 
+                            name="companyPhone" 
+                            placeholder="Numéro de téléphone"
+                            value="(555) 123-4567"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="companyEmail">Email</label>
+                        <input 
+                            type="email" 
+                            id="companyEmail" 
+                            name="companyEmail" 
+                            placeholder="Adresse email"
+                            value="inspections@sis.com"
+                        >
+                    </div>
+                </div>
+
+                <!-- ===== Section 1: Informations du Projet ===== -->
+                <div class="form-section">
+                    <h2>📋 Informations du Projet</h2>
+                    
+                    <div class="form-group">
+                        <label for="projectName">Nom du Projet *</label>
+                        <input 
+                            type="text" 
+                            id="projectName" 
+                            name="projectName" 
+                            placeholder="Entrez le nom du projet"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clientName">Nom du Client *</label>
+                        <input 
+                            type="text" 
+                            id="clientName" 
+                            name="clientName" 
+                            placeholder="Entrez le nom de l'entreprise cliente"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Lieu/Site *</label>
+                        <input 
+                            type="text" 
+                            id="location" 
+                            name="location" 
+                            placeholder="Entrez le lieu d'inspection"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inspectorName">Nom de l'Inspecteur *</label>
+                        <input 
+                            type="text" 
+                            id="inspectorName" 
+                            name="inspectorName" 
+                            placeholder="Entrez votre nom"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inspectorCert">Numéro de Certification de l'Inspecteur</label>
+                        <input 
+                            type="text" 
+                            id="inspectorCert" 
+                            name="inspectorCert" 
+                            placeholder="ex: COFREND Niveau 2, AWS CWI #12345"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qaManager">Nom du Responsable QA</label>
+                        <input 
+                            type="text" 
+                            id="qaManager" 
+                            name="qaManager" 
+                            placeholder="Entrez le nom du responsable qualité"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inspectionDate">Inspection Date *</label>
+                        <input 
+                            type="date" 
+                            id="inspectionDate" 
+                            name="inspectionDate" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contractNumber">Numéro de Contrat/Commande</label>
+                        <input 
+                            type="text" 
+                            id="contractNumber" 
+                            name="contractNumber" 
+                            placeholder="Entrez le numéro de contrat ou commande"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drawingRef">Référence du Plan/Spécification</label>
+                        <input 
+                            type="text" 
+                            id="drawingRef" 
+                            name="drawingRef" 
+                            placeholder="Entrez la référence du plan ou spécification"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workOrder">Ordre de Travail</label>
+                        <input 
+                            type="text" 
+                            id="workOrder" 
+                            name="workOrder" 
+                            placeholder="Entrez l'ordre de travail"
+                        >
+                    </div>
+                </div>
+
+                <!-- ===== Section 2: Paramètres de Soudage ===== -->
+                <div class="form-section">
+                    <h2>⚙️ Paramètres de Soudage</h2>
+                    
+                    <div class="form-group">
+                        <label for="weldingType">Procédé de Soudage *</label>
+                        <select id="weldingType" name="weldingType" required>
+                            <option value="">-- Sélectionnez le Procédé de Soudage --</option>
+                            <option value="MIG">MIG (Métal Inerte Gaz)</option>
+                            <option value="TIG">TIG (Tungstène Inerte Gaz)</option>
+                            <option value="MMA">MMA (Électrode Enrobée)</option>
+                            <option value="FCAW">FCAW (Fil Fourré)</option>
+                            <option value="SAW">SAW (Sous Poudre)</option>
+                            <option value="PAW">PAW (Plasma)</option>
+                            <option value="GTAW">GTAW (TIG)</option>
+                            <option value="SMAW">SMAW (MMA)</option>
+                            <option value="GMAW">GMAW (MIG)</option>
+                            <option value="FCAW-G">FCAW-G (Fil Fourré Gaz)</option>
+                            <option value="FCAW-S">FCAW-S (Fil Fourré Autoprotegé)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weldingPosition">Position de Soudage</label>
+                        <select id="weldingPosition" name="weldingPosition">
+                            <option value="PA (à plat)">PA (à plat)</option>
+                            <option value="PB (en montant)">PB (en montant)</option>
+                            <option value="PC (verticale)">PC (verticale)</option>
+                            <option value="PD (en descendant)">PD (en descendant)</option>
+                            <option value="PE (sous plafond)">PE (sous plafond)</option>
+                            <option value="PF (en angle)">PF (en angle)</option>
+                            <option value="PG (en T)">PG (en T)</option>
+                            <option value="PH (horizontale)">PH (horizontale)</option>
+                            <option value="1G (plat)">1G (plat)</option>
+                            <option value="2G (horizontal)">2G (horizontal)</option>
+                            <option value="3G (vertical)">3G (vertical)</option>
+                            <option value="4G (plafond)">4G (plafond)</option>
+                            <option value="5G (tube fixe)">5G (tube fixe)</option>
+                            <option value="6G (tube incliné)">6G (tube incliné)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jointType">Type de Joint</label>
+                        <select id="jointType" name="jointType">
+                            <option value="Soudure bout à bout">Soudure bout à bout</option>
+                            <option value="Soudure d'angle">Soudure d'angle</option>
+                            <option value="Soudure de recouvrement">Soudure de recouvrement</option>
+                            <option value="Soudure en T">Soudure en T</option>
+                            <option value="Soudure de coin">Soudure de coin</option>
+                            <option value="Soudure de rive">Soudure de rive</option>
+                            <option value="Soudure de pénétration">Soudure de pénétration</option>
+                            <option value="Soudure de filet">Soudure de filet</option>
+                            <option value="Joint racine">Joint racine</option>
+                            <option value="Joint à recouvrement">Joint à recouvrement</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inspectionStandard">Norme d'Inspection</label>
+                        <select id="inspectionStandard" name="inspectionStandard">
+                            <option value="NF EN ISO 5817">NF EN ISO 5817</option>
+                            <option value="NF EN ISO 10042">NF EN ISO 10042</option>
+                            <option value="AWS D1.1">AWS D1.1</option>
+                            <option value="ASME IX">ASME IX</option>
+                            <option value="API 1104">API 1104</option>
+                            <option value="EN ISO 5817">EN ISO 5817</option>
+                            <option value="BS EN 1011">BS EN 1011</option>
+                            <option value="COFREND">COFREND</option>
+                            <option value="Afnor">Afnor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="material">Type de Matériau *</label>
+                        <select id="material" name="material" required>
+                            <option value="">-- Sélectionnez le Matériau --</option>
+                            <option value="Acier doux">Acier doux (S235JR)</option>
+                            <option value="Acier construction">Acier de construction (S355J2)</option>
+                            <option value="Acier inoxydable 304">Acier inoxydable 304</option>
+                            <option value="Acier inoxydable 316">Acier inoxydable 316</option>
+                            <option value="Acier inoxydable 316L">Acier inoxydable 316L</option>
+                            <option value="Acier inoxydable duplex">Acier inoxydable duplex</option>
+                            <option value="Acier carbone">Acier au carbone</option>
+                            <option value="Acier allié">Acier allié</option>
+                            <option value="Aluminium 5083">Aluminium 5083</option>
+                            <option value="Aluminium 6061">Aluminium 6061</option>
+                            <option value="Titane">Titane</option>
+                            <option value="Fonte">Fonte</option>
+                            <option value="Cuivre">Cuivre</option>
+                            <option value="Laiton">Laiton</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thickness">Épaisseur du Matériau (mm) *</label>
+                        <input 
+                            type="number" 
+                            id="thickness" 
+                            name="thickness" 
+                            placeholder="Entrez l'épaisseur en mm"
+                            step="0.1"
+                            min="0.1"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preheatTemp">Température de Préchauffage (°C)</label>
+                        <input 
+                            type="number" 
+                            id="preheatTemp" 
+                            name="preheatTemp" 
+                            placeholder="Température minimale requise"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interpassTemp">Température Inter-passes (°C)</label>
+                        <input 
+                            type="number" 
+                            id="interpassTemp" 
+                            name="interpassTemp" 
+                            placeholder="Température maximale entre passes"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="heatTreatment">Traitement Thermique</label>
+                        <select id="heatTreatment" name="heatTreatment">
+                            <option value="Aucun">Aucun</option>
+                            <option value="Revenu">Revenu</option>
+                            <option value="Normalisation">Normalisation</option>
+                            <option value="Trempe + Revenu">Trempe + Revenu</option>
+                            <option value="Soudage à Chaud">Soudage à Chaud</option>
+                            <option value="Post-chauffage">Post-chauffage</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weldingCode">Code de Soudage</label>
+                        <select id="weldingCode" name="weldingCode">
+                            <option value="Aucun">Aucun</option>
+                            <option value="NF EN ISO 15614-1">NF EN ISO 15614-1</option>
+                            <option value="NF EN ISO 15613">NF EN ISO 15613</option>
+                            <option value="AWS D1.1">AWS D1.1</option>
+                            <option value="ASME IX">ASME IX</option>
+                            <option value="CODAP">CODAP</option>
+                            <option value="EN 287-1">EN 287-1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- ===== Section 3: Défauts de Soudage Détectés ===== -->
+                <div class="form-section">
+                    <h2>❌ Défauts de Soudage Détectés</h2>
+                    <p class="section-hint">Sélectionnez les défauts observés lors de l'inspection</p>
+                    
+                    <div class="defects-grid">
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="crack" 
+                                name="defects" 
+                                value="Fissure"
+                            >
+                            <label for="crack">
+                                <span class="defect-icon">🔨</span>
+                                <span class="defect-name">Fissure</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="porosity" 
+                                name="defects" 
+                                value="Porosité"
+                            >
+                            <label for="porosity">
+                                <span class="defect-icon">💨</span>
+                                <span class="defect-name">Porosité</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="undercut" 
+                                name="defects" 
+                                value="Manque de pénétration latéral"
+                            >
+                            <label for="undercut">
+                                <span class="defect-icon">📉</span>
+                                <span class="defect-name">Manque de Pén.</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="lackOfFusion" 
+                                name="defects" 
+                                value="Manque de fusion"
+                            >
+                            <label for="lackOfFusion">
+                                <span class="defect-icon">⛓️</span>
+                                <span class="defect-name">Manque de Fusion</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="spatter" 
+                                name="defects" 
+                                value="Projections"
+                            >
+                            <label for="spatter">
+                                <span class="defect-icon">✨</span>
+                                <span class="defect-name">Projections</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="slag" 
+                                name="defects" 
+                                value="Inclusions de laitier"
+                            >
+                            <label for="slag">
+                                <span class="defect-icon">🔥</span>
+                                <span class="defect-name">Laitier</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="undercut" 
+                                name="defects" 
+                                value="Entaille"
+                            >
+                            <label for="undercut">
+                                <span class="defect-icon">📉</span>
+                                <span class="defect-name">Entaille</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="overlap" 
+                                name="defects" 
+                                value="Recouvrement excessif"
+                            >
+                            <label for="overlap">
+                                <span class="defect-icon">📈</span>
+                                <span class="defect-name">Recouvrement</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="distortion" 
+                                name="defects" 
+                                value="Déformation"
+                            >
+                            <label for="distortion">
+                                <span class="defect-icon">🔄</span>
+                                <span class="defect-name">Déformation</span>
+                            </label>
+                        </div>
+
+                        <div class="defect-item">
+                            <input 
+                                type="checkbox" 
+                                id="burnThrough" 
+                                name="defects" 
+                                value="Perçage"
+                            >
+                            <label for="burnThrough">
+                                <span class="defect-icon">💥</span>
+                                <span class="defect-name">Perçage</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Section 4: Image de la Soudure ===== -->
+                <div class="form-section">
+                    <h2>📸 Image de la Soudure</h2>
+                    
+                    <div class="file-upload-section">
+                        <input 
+                            type="file" 
+                            id="imageUpload" 
+                            name="image" 
+                            accept="image/*"
+                        >
+                        <label for="imageUpload" class="file-label">
+                            <span class="upload-icon">📁</span>
+                            <span>Cliquez pour télécharger une image ou glissez-déposez</span>
+                        </label>
+                        <p class="file-hint">PNG, JPG, GIF ou WebP. Max 10MB</p>
+                    </div>
+
+                    <!-- Image preview -->
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                        <h3>Aperçu de l'Image</h3>
+                        <img id="previewImg" alt="Aperçu">
+                        <button type="button" id="removeImageBtn" class="btn btn-secondary">Supprimer l'Image</button>
+                    </div>
+                </div>
+
+                <!-- ===== Boutons ===== -->
+                <div class="form-buttons">
+                    <button type="button" id="generateReportBtn" class="btn btn-primary">
+                        📄 Générer le Rapport
+                    </button>
+                    <button type="button" id="downloadPdfBtn" class="btn btn-success" style="display: none;">
+                        💾 Télécharger le PDF
+                    </button>
+                    <button type="reset" class="btn btn-secondary">
+                        🔄 Réinitialiser
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Result display section (hidden by default) -->
+        <div id="resultSection" class="result-section" style="display: none;">
+            <div class="result-card">
+                <!-- Result status (Accepted/Rejected) -->
+                <div id="resultStatus" class="result-status"></div>
+
+                <!-- Defects summary -->
+                <div id="defectsSummary" class="defects-summary"></div>
+
+                <!-- Recommendations -->
+                <div id="recommendations" class="recommendations"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
